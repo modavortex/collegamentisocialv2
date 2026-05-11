@@ -9,25 +9,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <style>
-    *{margin:0;padding:0;box-sizing:border-box;}
-
-    body{
-      font-family:'Montserrat',sans-serif;
-      min-height:100vh;
-      color:#fff;
-      background:
-        radial-gradient(circle at 10% 5%, rgba(0,146,70,.52), transparent 34%),
-        radial-gradient(circle at 90% 8%, rgba(215,25,32,.48), transparent 34%),
-        linear-gradient(145deg,#020202 0%,#090909 55%,#180004 100%);
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    .page{
-      min-height:100vh;
-      padding:12px 8px 32px;
-      background:repeating-linear-gradient(
+    body {
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      color: #fff;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(0,146,70,.55), transparent 32%),
+        radial-gradient(circle at 88% 6%, rgba(215,25,32,.50), transparent 32%),
+        linear-gradient(145deg, #020202 0%, #090909 55%, #180004 100%);
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 16px 10px 36px;
+      background: repeating-linear-gradient(
         135deg,
         rgba(255,255,255,.018) 0,
         rgba(255,255,255,.018) 1px,
@@ -36,237 +40,368 @@
       );
     }
 
-    .container{
-      width:100%;
-      max-width:760px;
-      margin:auto;
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
     }
 
-    .header{
-      text-align:center;
-      margin-bottom:18px;
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
     }
 
-    .logo-wrap{
-      display:inline-flex;
-      justify-content:center;
-      align-items:center;
-      max-width:230px;
-      padding:10px;
-      margin:0 auto 14px;
-      background:rgba(255,255,255,.08);
-      border:1px solid rgba(255,255,255,.14);
-      backdrop-filter:blur(16px);
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 18px;
+      padding: 14px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.13);
+      backdrop-filter: blur(16px);
       box-shadow:
         0 14px 36px rgba(0,0,0,.45),
-        0 0 20px rgba(0,146,70,.16),
-        0 0 20px rgba(215,25,32,.12);
+        0 0 18px rgba(0,146,70,.14),
+        0 0 18px rgba(215,25,32,.12);
     }
 
-    .profile-logo{
-      width:190px;
-      max-width:100%;
-      display:block;
+    .profile-logo {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,.45));
     }
 
-    h1{
-      font-family:'Oswald',sans-serif;
-      font-size:42px;
-      font-weight:400;
-      letter-spacing:7px;
-      text-transform:uppercase;
-      margin-bottom:8px;
-      line-height:1.05;
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 40px;
+      font-weight: 400;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      line-height: 1.05;
     }
 
-    .subtitle{
-      font-family:'Oswald',sans-serif;
-      font-size:17px;
-      letter-spacing:3px;
-      color:#e2e2e2;
-      text-transform:uppercase;
-      font-weight:300;
-      line-height:1.35;
+    .subtitle {
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      letter-spacing: 3px;
+      color: #e2e2e2;
+      text-transform: uppercase;
+      font-weight: 300;
+      line-height: 1.35;
     }
 
-    .browser-note{
-      margin:14px auto 0;
-      padding:14px 16px;
-      max-width:620px;
-      font-size:14px;
-      line-height:1.55;
-      color:#e8e8e8;
-      background:rgba(255,255,255,.08);
-      border:1px solid rgba(255,255,255,.14);
-      backdrop-filter:blur(14px);
+    .browser-note {
+      margin: 16px auto 0;
+      padding: 16px;
+      max-width: 620px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #e8e8e8;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.28);
     }
 
-    .browser-note strong{
-      color:#fff;
+    .browser-note strong {
+      color: #fff;
     }
 
-    .section-title{
-      font-family:'Oswald',sans-serif;
-      font-size:26px;
-      font-weight:400;
-      letter-spacing:5px;
-      text-transform:uppercase;
-      text-align:center;
-      margin:34px 0 16px;
-      position:relative;
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 34px 0 16px;
+      position: relative;
     }
 
     .section-title::before,
-    .section-title::after{
-      content:"";
-      position:absolute;
-      top:50%;
-      width:38px;
-      height:2px;
+    .section-title::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 42px;
+      height: 2px;
     }
 
-    .section-title::before{left:0;background:#009246;}
-    .section-title::after{right:0;background:#d71920;}
+    .section-title::before {
+      left: 0;
+      background: #009246;
+    }
 
-    .card{
-      display:flex;
-      align-items:center;
-      gap:18px;
-      width:100%;
-      min-height:150px;
-      padding:26px 20px;
-      margin-bottom:15px;
-      text-decoration:none;
-      color:#fff;
-      background:rgba(255,255,255,.08);
-      border:1px solid rgba(255,255,255,.14);
-      backdrop-filter:blur(18px);
+    .section-title::after {
+      right: 0;
+      background: #d71920;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+      min-height: 142px;
+      padding: 24px 18px;
+      margin-bottom: 15px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(18px);
       box-shadow:
         0 18px 42px rgba(0,0,0,.42),
         inset 0 1px 0 rgba(255,255,255,.08);
-      transition:.25s ease;
+      transition: .25s ease;
     }
 
-    .card:hover{
-      transform:translateY(-3px);
-      border-color:rgba(0,146,70,.65);
-      background:rgba(255,255,255,.12);
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0,146,70,.65);
+      background: rgba(255,255,255,.12);
       box-shadow:
         0 24px 60px rgba(0,0,0,.5),
         0 0 24px rgba(0,146,70,.22);
     }
 
-    .icon{
-      width:78px;
-      height:78px;
-      min-width:78px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:34px;
-      color:#fff;
+    .icon {
+      width: 76px;
+      height: 76px;
+      min-width: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 33px;
+      color: #fff;
     }
 
-    .green{background:#009246;box-shadow:0 12px 28px rgba(0,146,70,.34);}
-    .red{background:#d71920;box-shadow:0 12px 28px rgba(215,25,32,.34);}
-    .black{background:#050505;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 28px rgba(0,0,0,.45);}
-    .italy{background:linear-gradient(135deg,#009246 0%,#111 50%,#d71920 100%);}
-    .instagram{background:linear-gradient(135deg,#009246,#111,#d71920);}
-
-    .content{flex:1;}
-
-    .content h3{
-      font-size:26px;
-      margin-bottom:9px;
-      font-weight:700;
-      line-height:1.18;
+    .green {
+      background: #009246;
+      box-shadow: 0 12px 28px rgba(0,146,70,.34);
     }
 
-    .content p{
-      font-size:18px;
-      color:#e0e0e0;
-      line-height:1.55;
-      font-weight:400;
+    .red {
+      background: #d71920;
+      box-shadow: 0 12px 28px rgba(215,25,32,.34);
     }
 
-    .arrow{
-      font-size:24px;
-      color:#009246;
+    .black {
+      background: #050505;
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 12px 28px rgba(0,0,0,.45);
     }
 
-    .info-grid{
-      display:grid;
-      grid-template-columns:1fr;
-      gap:15px;
-      margin-top:16px;
+    .italy {
+      background: linear-gradient(135deg, #009246 0%, #111 50%, #d71920 100%);
     }
 
-    .info-box{
-      min-height:180px;
-      padding:28px 22px;
-      background:rgba(255,255,255,.08);
-      border:1px solid rgba(255,255,255,.14);
-      backdrop-filter:blur(18px);
+    .instagram {
+      background: linear-gradient(135deg, #009246, #111, #d71920);
+    }
+
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .content h3 {
+      font-size: 25px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      line-height: 1.18;
+    }
+
+    .content p {
+      font-size: 17px;
+      color: #e0e0e0;
+      line-height: 1.55;
+      font-weight: 400;
+    }
+
+    .arrow {
+      font-size: 23px;
+      color: #009246;
+      flex-shrink: 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+      margin-top: 16px;
+    }
+
+    .info-box {
+      min-height: 175px;
+      padding: 26px 20px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(18px);
       box-shadow:
         0 18px 42px rgba(0,0,0,.42),
         inset 0 1px 0 rgba(255,255,255,.08);
-      text-decoration:none;
-      color:#fff;
-      transition:.25s ease;
+      text-decoration: none;
+      color: #fff;
+      transition: .25s ease;
     }
 
-    .info-box:hover{
-      transform:translateY(-3px);
-      background:rgba(255,255,255,.12);
-      border-color:rgba(215,25,32,.6);
+    .info-box:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.12);
+      border-color: rgba(215,25,32,.6);
     }
 
-    .info-icon{
-      width:78px;
-      height:78px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size:34px;
-      margin-bottom:20px;
-      color:#fff;
+    .info-icon {
+      width: 76px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 33px;
+      margin-bottom: 18px;
+      color: #fff;
     }
 
-    .info-box:nth-child(1) .info-icon{background:#009246;}
-    .info-box:nth-child(2) .info-icon{background:#d71920;}
-    .info-box:nth-child(3) .info-icon{background:linear-gradient(135deg,#009246,#d71920);}
-
-    .info-box h4{
-      font-size:25px;
-      margin-bottom:12px;
-      font-weight:700;
-      line-height:1.2;
+    .info-box:nth-child(1) .info-icon {
+      background: #009246;
     }
 
-    .info-box p{
-      font-size:18px;
-      line-height:1.65;
-      color:#e0e0e0;
-      font-weight:400;
+    .info-box:nth-child(2) .info-icon {
+      background: #d71920;
     }
 
-    .footer{
-      text-align:center;
-      margin-top:38px;
-      font-size:13px;
-      letter-spacing:3px;
-      color:#999;
-      text-transform:uppercase;
-      line-height:1.5;
+    .info-box:nth-child(3) .info-icon {
+      background: linear-gradient(135deg, #009246, #d71920);
     }
 
-    @media(min-width:760px){
-      .container{max-width:1050px;}
-      .card{min-height:165px;padding:34px 34px;}
-      .content h3{font-size:32px;}
-      .content p{font-size:21px;}
-      .info-grid{grid-template-columns:1fr 1fr 1fr;}
-      .info-box{min-height:300px;}
+    .info-box h4 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .info-box p {
+      font-size: 17px;
+      line-height: 1.65;
+      color: #e0e0e0;
+      font-weight: 400;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 38px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #999;
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 390px) {
+      .page {
+        padding: 12px 8px 30px;
+      }
+
+      .logo-wrap {
+        max-width: 285px;
+      }
+
+      .profile-logo {
+        max-width: 215px;
+      }
+
+      h1 {
+        font-size: 34px;
+        letter-spacing: 5px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+        letter-spacing: 2px;
+      }
+
+      .browser-note {
+        font-size: 14px;
+      }
+
+      .card {
+        min-height: 132px;
+        padding: 22px 15px;
+        gap: 14px;
+      }
+
+      .icon {
+        width: 66px;
+        height: 66px;
+        min-width: 66px;
+        font-size: 29px;
+      }
+
+      .content h3 {
+        font-size: 22px;
+      }
+
+      .content p {
+        font-size: 15.5px;
+      }
+
+      .arrow {
+        font-size: 20px;
+      }
+    }
+
+    @media (min-width: 760px) {
+      .container {
+        max-width: 980px;
+      }
+
+      .logo-wrap {
+        max-width: 420px;
+        padding: 18px;
+      }
+
+      .profile-logo {
+        max-width: 320px;
+      }
+
+      h1 {
+        font-size: 52px;
+        letter-spacing: 9px;
+      }
+
+      .subtitle {
+        font-size: 19px;
+      }
+
+      .card {
+        min-height: 160px;
+        padding: 32px;
+      }
+
+      .content h3 {
+        font-size: 31px;
+      }
+
+      .content p {
+        font-size: 20px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .info-box {
+        min-height: 300px;
+      }
     }
   </style>
 </head>
@@ -298,7 +433,7 @@
       <div class="icon italy"><i class="fa-solid fa-store"></i></div>
       <div class="content">
         <h3>Sito Web Ufficiale</h3>
-        <p>Accedi al sito per acquistare online e scoprire le disponibilità.</p>
+        <p>Acquista online e scopri le disponibilità aggiornate.</p>
       </div>
       <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
     </a>
@@ -337,7 +472,7 @@
     <a class="card" href="https://wa.me/393888037109?text=Ciao%20vorrei%20prenotare%20una%20videochiamata" target="_blank" rel="noopener noreferrer">
       <div class="icon italy"><i class="fa-solid fa-video"></i></div>
       <div class="content">
-        <h3>Prenota una videochiamata</h3>
+        <h3>Prenota Videochiamata</h3>
         <p>Seleziona i capi direttamente a distanza.</p>
       </div>
       <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -358,7 +493,7 @@
       <div class="icon instagram"><i class="fa-brands fa-instagram"></i></div>
       <div class="content">
         <h3>Instagram Vortex</h3>
-        <p>Seguici per novità, arrivi e offerte.</p>
+        <p>Novità, arrivi e offerte in tempo reale.</p>
       </div>
       <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
     </a>
@@ -367,7 +502,7 @@
       <div class="icon green"><i class="fa-brands fa-whatsapp"></i></div>
       <div class="content">
         <h3>Canale WhatsApp Vortex</h3>
-        <p>Resta aggiornato su novità, arrivi e offerte.</p>
+        <p>Seguici per aggiornamenti e nuovi arrivi.</p>
       </div>
       <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
     </a>
@@ -376,7 +511,7 @@
       <div class="icon green"><i class="fa-brands fa-whatsapp"></i></div>
       <div class="content">
         <h3>Canale WhatsApp Spio</h3>
-        <p>Resta aggiornato su stock e promozioni.</p>
+        <p>Stock, promozioni e disponibilità lotti.</p>
       </div>
       <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
     </a>
@@ -429,10 +564,9 @@
     <div class="section-title">Info</div>
 
     <div class="info-grid">
-
       <a class="info-box" href="https://maps.app.goo.gl/V3ZPZoCmpJRGxKtEA" target="_blank" rel="noopener noreferrer">
         <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
-        <h4>Indirizzo magazzino</h4>
+        <h4>Indirizzo Magazzino</h4>
         <p>
           Città Commerciale Piemonte<br>
           Via Torino 118<br>
@@ -445,8 +579,7 @@
         <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
         <h4>Orari</h4>
         <p>
-          Lunedì - Venerdì<br>
-          9:00 - 18:30<br><br>
+          Lun - Ven: 9:00 - 18:30<br>
           Sabato: chiuso<br>
           Domenica: 9:00 - 14:00
         </p>
@@ -460,7 +593,6 @@
           Spedizione Europa 3-5 giorni.
         </p>
       </div>
-
     </div>
 
     <div class="footer">Vortex Moda / Spio Intelligent</div>
