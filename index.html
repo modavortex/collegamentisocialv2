@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vortex Moda</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+
+    body{
+      font-family:'Montserrat',sans-serif;
+      min-height:100vh;
+      color:#fff;
+      background:
+        radial-gradient(circle at 10% 5%, rgba(0,146,70,.52), transparent 34%),
+        radial-gradient(circle at 90% 8%, rgba(215,25,32,.48), transparent 34%),
+        linear-gradient(145deg,#020202 0%,#090909 55%,#180004 100%);
+    }
+
+    .page{
+      min-height:100vh;
+      padding:12px 8px 32px;
+      background:repeating-linear-gradient(
+        135deg,
+        rgba(255,255,255,.018) 0,
+        rgba(255,255,255,.018) 1px,
+        transparent 1px,
+        transparent 16px
+      );
+    }
+
+    .container{
+      width:100%;
+      max-width:760px;
+      margin:auto;
+    }
+
+    .header{
+      text-align:center;
+      margin-bottom:18px;
+    }
+
+    .logo-wrap{
+      display:inline-flex;
+      justify-content:center;
+      align-items:center;
+      max-width:230px;
+      padding:10px;
+      margin:0 auto 14px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter:blur(16px);
+      box-shadow:
+        0 14px 36px rgba(0,0,0,.45),
+        0 0 20px rgba(0,146,70,.16),
+        0 0 20px rgba(215,25,32,.12);
+    }
+
+    .profile-logo{
+      width:190px;
+      max-width:100%;
+      display:block;
+    }
+
+    h1{
+      font-family:'Oswald',sans-serif;
+      font-size:42px;
+      font-weight:400;
+      letter-spacing:7px;
+      text-transform:uppercase;
+      margin-bottom:8px;
+      line-height:1.05;
+    }
+
+    .subtitle{
+      font-family:'Oswald',sans-serif;
+      font-size:17px;
+      letter-spacing:3px;
+      color:#e2e2e2;
+      text-transform:uppercase;
+      font-weight:300;
+      line-height:1.35;
+    }
+
+    .browser-note{
+      margin:14px auto 0;
+      padding:14px 16px;
+      max-width:620px;
+      font-size:14px;
+      line-height:1.55;
+      color:#e8e8e8;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter:blur(14px);
+    }
+
+    .browser-note strong{
+      color:#fff;
+    }
+
+    .section-title{
+      font-family:'Oswald',sans-serif;
+      font-size:26px;
+      font-weight:400;
+      letter-spacing:5px;
+      text-transform:uppercase;
+      text-align:center;
+      margin:34px 0 16px;
+      position:relative;
+    }
+
+    .section-title::before,
+    .section-title::after{
+      content:"";
+      position:absolute;
+      top:50%;
+      width:38px;
+      height:2px;
+    }
+
+    .section-title::before{left:0;background:#009246;}
+    .section-title::after{right:0;background:#d71920;}
+
+    .card{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      width:100%;
+      min-height:150px;
+      padding:26px 20px;
+      margin-bottom:15px;
+      text-decoration:none;
+      color:#fff;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter:blur(18px);
+      box-shadow:
+        0 18px 42px rgba(0,0,0,.42),
+        inset 0 1px 0 rgba(255,255,255,.08);
+      transition:.25s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-3px);
+      border-color:rgba(0,146,70,.65);
+      background:rgba(255,255,255,.12);
+      box-shadow:
+        0 24px 60px rgba(0,0,0,.5),
+        0 0 24px rgba(0,146,70,.22);
+    }
+
+    .icon{
+      width:78px;
+      height:78px;
+      min-width:78px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:34px;
+      color:#fff;
+    }
+
+    .green{background:#009246;box-shadow:0 12px 28px rgba(0,146,70,.34);}
+    .red{background:#d71920;box-shadow:0 12px 28px rgba(215,25,32,.34);}
+    .black{background:#050505;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 28px rgba(0,0,0,.45);}
+    .italy{background:linear-gradient(135deg,#009246 0%,#111 50%,#d71920 100%);}
+    .instagram{background:linear-gradient(135deg,#009246,#111,#d71920);}
+
+    .content{flex:1;}
+
+    .content h3{
+      font-size:26px;
+      margin-bottom:9px;
+      font-weight:700;
+      line-height:1.18;
+    }
+
+    .content p{
+      font-size:18px;
+      color:#e0e0e0;
+      line-height:1.55;
+      font-weight:400;
+    }
+
+    .arrow{
+      font-size:24px;
+      color:#009246;
+    }
+
+    .info-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:15px;
+      margin-top:16px;
+    }
+
+    .info-box{
+      min-height:180px;
+      padding:28px 22px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter:blur(18px);
+      box-shadow:
+        0 18px 42px rgba(0,0,0,.42),
+        inset 0 1px 0 rgba(255,255,255,.08);
+      text-decoration:none;
+      color:#fff;
+      transition:.25s ease;
+    }
+
+    .info-box:hover{
+      transform:translateY(-3px);
+      background:rgba(255,255,255,.12);
+      border-color:rgba(215,25,32,.6);
+    }
+
+    .info-icon{
+      width:78px;
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:34px;
+      margin-bottom:20px;
+      color:#fff;
+    }
+
+    .info-box:nth-child(1) .info-icon{background:#009246;}
+    .info-box:nth-child(2) .info-icon{background:#d71920;}
+    .info-box:nth-child(3) .info-icon{background:linear-gradient(135deg,#009246,#d71920);}
+
+    .info-box h4{
+      font-size:25px;
+      margin-bottom:12px;
+      font-weight:700;
+      line-height:1.2;
+    }
+
+    .info-box p{
+      font-size:18px;
+      line-height:1.65;
+      color:#e0e0e0;
+      font-weight:400;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:38px;
+      font-size:13px;
+      letter-spacing:3px;
+      color:#999;
+      text-transform:uppercase;
+      line-height:1.5;
+    }
+
+    @media(min-width:760px){
+      .container{max-width:1050px;}
+      .card{min-height:165px;padding:34px 34px;}
+      .content h3{font-size:32px;}
+      .content p{font-size:21px;}
+      .info-grid{grid-template-columns:1fr 1fr 1fr;}
+      .info-box{min-height:300px;}
+    }
+  </style>
+</head>
+
+<body>
+<div class="page">
+  <div class="container">
+
+    <header class="header">
+      <div class="logo-wrap">
+        <img
+          class="profile-logo"
+          src="https://i.ibb.co/MDLfTCwC/Vortex-Moda-Logo-quadrato.jpg"
+          alt="Vortex Moda"
+        >
+      </div>
+
+      <h1>Vortex Moda</h1>
+      <div class="subtitle">Ingrosso abbigliamento donna online</div>
+
+      <div class="browser-note">
+        Per aprire correttamente contatti, WhatsApp e link esterni, tocca i <strong>tre puntini in alto a destra</strong> e seleziona <strong>“Apri nel browser”</strong>.
+      </div>
+    </header>
+
+    <div class="section-title">Acquisto Online</div>
+
+    <a class="card" href="https://www.vortexmoda.it/it/" target="_blank" rel="noopener noreferrer">
+      <div class="icon italy"><i class="fa-solid fa-store"></i></div>
+      <div class="content">
+        <h3>Sito Web Ufficiale</h3>
+        <p>Accedi al sito per acquistare online e scoprire le disponibilità.</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <div class="section-title">Contatti</div>
+
+    <a class="card" href="https://wa.me/393888037109" target="_blank" rel="noopener noreferrer">
+      <div class="icon green"><i class="fa-brands fa-whatsapp"></i></div>
+      <div class="content">
+        <h3>WhatsApp Italia 🇮🇹</h3>
+        <p>Scrivici per info, ordini e videochiamate.</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a class="card" href="https://wa.me/393937087342" target="_blank" rel="noopener noreferrer">
+      <div class="icon green"><i class="fa-brands fa-whatsapp"></i></div>
+      <div class="content">
+        <h3>WhatsApp Inglese / Francese 🌍</h3>
+        <p>Contact us for wholesale orders.</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a class="card" href="https://wa.me/393928376039" target="_blank" rel="noopener noreferrer">
+      <div class="icon green"><i class="fa-brands fa-whatsapp"></i></div>
+      <div class="content">
+        <h3>WhatsApp Spagnolo / Portoghese 🇪🇸🇵🇹</h3>
+        <p>Información para clientes internacionales.</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <div class="section-title">Servizi</div>
+
+    <a class="card" href="https://wa.me/393888037109?text=Ciao%20vorrei%20prenotare%20una%20videochiamata" target="_blank" rel="noopener noreferrer">
+      <div class="icon italy"><i class="fa-solid fa-video"></i></div>
+      <div class="content">
+        <h3>Prenota una videochiamata</h3>
+        <p>Seleziona i capi direttamente a distanza.</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a class="card" href="https://wa.me/393888037109?text=Ciao%20vorrei%20informazioni%20sui%20lotti%20Spio" target="_blank" rel="noopener noreferrer">
+      <div class="icon red"><i class="fa-solid fa-tag"></i></div>
+      <div class="content">
+        <h3>Lotti Spio</h3>
+        <p>Stock a 4€, 6€ e 8€ per rivenditori.</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <div class="section-title">Social</div>
+
+    <a class="card" href="https://www.instagram.com/modavortex/?hl=it" target="_blank" rel="noopener noreferrer">
+      <div class="icon instagram"><i class="fa-brands fa-instagram"></i></div>
+      <div class="content">
+        <h3>Instagram Vortex</h3>
+        <p>Seguici per novità, arrivi e offerte.</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a class="card" href="https://whatsapp.com/channel/0029VaC32jHFSAt7LDYNw113" target="_blank" rel="noopener noreferrer">
+      <div class="icon green"><i class="fa-brands fa-whatsapp"></i></div>
+      <div class="content">
+        <h3>Canale WhatsApp Vortex</h3>
+        <p>Resta aggiornato su novità, arrivi e offerte.</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a class="card" href="https://whatsapp.com/channel/0029VbBpQzN1NCrUJL6Tpg3K" target="_blank" rel="noopener noreferrer">
+      <div class="icon green"><i class="fa-brands fa-whatsapp"></i></div>
+      <div class="content">
+        <h3>Canale WhatsApp Spio</h3>
+        <p>Resta aggiornato su stock e promozioni.</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a class="card" href="https://www.tiktok.com/@sabinodamico?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer">
+      <div class="icon black"><i class="fa-brands fa-tiktok"></i></div>
+      <div class="content">
+        <h3>TikTok Vortex</h3>
+        <p>@sabinodamico</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a class="card" href="https://www.tiktok.com/@spiointelligentsale?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer">
+      <div class="icon black"><i class="fa-brands fa-tiktok"></i></div>
+      <div class="content">
+        <h3>TikTok Spio</h3>
+        <p>@spiointelligentsale</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a class="card" href="https://www.tiktok.com/@spio_video_lotti?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer">
+      <div class="icon black"><i class="fa-brands fa-tiktok"></i></div>
+      <div class="content">
+        <h3>TikTok Spio Video Lotti</h3>
+        <p>@spio_video_lotti</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a class="card" href="https://www.tiktok.com/@spiopormajor.spagna?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer">
+      <div class="icon black"><i class="fa-brands fa-tiktok"></i></div>
+      <div class="content">
+        <h3>TikTok Spio Spagna</h3>
+        <p>@spiopormajor.spagna</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a class="card" href="https://www.tiktok.com/@spiodegross.francia?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer">
+      <div class="icon black"><i class="fa-brands fa-tiktok"></i></div>
+      <div class="content">
+        <h3>TikTok Spio Francia</h3>
+        <p>@spiodegross.francia</p>
+      </div>
+      <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <div class="section-title">Info</div>
+
+    <div class="info-grid">
+
+      <a class="info-box" href="https://maps.app.goo.gl/V3ZPZoCmpJRGxKtEA" target="_blank" rel="noopener noreferrer">
+        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <h4>Indirizzo magazzino</h4>
+        <p>
+          Città Commerciale Piemonte<br>
+          Via Torino 118<br>
+          Settimo Torinese<br>
+          Padiglione F10
+        </p>
+      </a>
+
+      <div class="info-box">
+        <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+        <h4>Orari</h4>
+        <p>
+          Lunedì - Venerdì<br>
+          9:00 - 18:30<br><br>
+          Sabato: chiuso<br>
+          Domenica: 9:00 - 14:00
+        </p>
+      </div>
+
+      <div class="info-box">
+        <div class="info-icon"><i class="fa-solid fa-circle-info"></i></div>
+        <h4>Condizioni</h4>
+        <p>
+          Clienti B2B con Partita IVA abbigliamento.<br><br>
+          Spedizione Europa 3-5 giorni.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer">Vortex Moda / Spio Intelligent</div>
+
+  </div>
+</div>
+</body>
+</html>
